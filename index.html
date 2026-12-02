@@ -3,8 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <title>After School Club</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <body>
-    <h1>After School Club</h1>
+    <div id="app">
+        <h1>{{ sitename }}</h1>
+
+        <div v-for="lesson in lessons" v-bind:key="lesson.id">
+            <h2><i v-bind:class="lesson.icon"></i> {{ lesson.topic }}</h2>
+            <p>Location: {{ lesson.location }}</p>
+            <p>Price: {{ lesson.price }}</p>
+            <p>Spaces: {{ lesson.space }}</p>
+        </div>
+    </div>
+
+    <script type="module">
+        const { createApp } = Vue
+        createApp({
+            data() {
+                return {
+                    sitename: "After School Club",
+                    lessons: [
+                        { id: 1001, topic: "Maths", location: "Curepipe", price: 500, space: 5, icon: "fa fa-calculator" },
+                        { id: 1002, topic: "Football", location: "Rose Hill", price: 300, space: 5, icon: "fa fa-futbol-o" },
+                        { id: 1003, topic: "Music", location: "Port Louis", price: 700, space: 5, icon: "fa fa-music" },
+                        { id: 1004, topic: "Art", location: "Quatre Bornes", price: 400, space: 5, icon: "fa fa-paint-brush" },
+                        { id: 1005, topic: "Science", location: "Vacoas", price: 600, space: 5, icon: "fa fa-flask" },
+                        { id: 1006, topic: "Coding", location: "Moka", price: 800, space: 5, icon: "fa fa-code" },
+                        { id: 1007, topic: "Reading", location: "Phoenix", price: 250, space: 5, icon: "fa fa-book" },
+                        { id: 1008, topic: "Languages", location: "Mahebourg", price: 450, space: 5, icon: "fa fa-language" },
+                        { id: 1009, topic: "Photography", location: "Grand Baie", price: 550, space: 5, icon: "fa fa-camera" },
+                        { id: 1010, topic: "Cycling", location: "Flic en Flac", price: 350, space: 5, icon: "fa fa-bicycle" }
+                    ]
+                }
+            }
+        }).mount('#app')
+    </script>
 </body>
 </html>
