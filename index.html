@@ -13,6 +13,7 @@
         <button v-on:click="toggleCart" v-bind:disabled="cart.length === 0">
             <i class="fa fa-shopping-cart"></i> Cart ({{ cart.length }})
         </button>
+                <p v-if="orderMessage">{{ orderMessage }}</p>
 
         <div v-if="showCart">
             <h2>Your Cart</h2>
@@ -42,7 +43,7 @@
                 <button v-on:click="addToCart(lesson)" v-bind:disabled="!canAddToCart(lesson)">
                     Add to Cart
                 </button>
-                
+
             </div>
         </div>
     </div>
