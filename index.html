@@ -91,6 +91,7 @@
                     if (this.canAddToCart(lesson)) {
                         this.cart.push(lesson.id)
                         lesson.space--
+                        this.orderMessage="" 
                     }
                 },
                 removeFromCart(lesson) {
@@ -108,8 +109,16 @@
                 },
                 toggleCart() {
                     this.showCart = !this.showCart
+                },
+                checkout() {
+                    this.orderMessage = "Order submitted! Thank you, " + this.order.name + "."
+                    this.cart = []
+                    this.order.name = ""
+                    this.order.phone = ""
+                    this.showCart = false
                 }
-            }
+                }
+            
         }).mount('#app')
     </script>
 </body>
