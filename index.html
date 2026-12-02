@@ -10,11 +10,33 @@
     <div id="app">
         <h1>{{ sitename }}</h1>
 
-        <div v-for="lesson in lessons" v-bind:key="lesson.id">
-            <h2><i v-bind:class="lesson.icon"></i> {{ lesson.topic }}</h2>
-            <p>Location: {{ lesson.location }}</p>
-            <p>Price: {{ lesson.price }}</p>
-            <p>Spaces: {{ lesson.space }}</p>
+        <button v-on:click="toggleCart" v-bind:disabled="cart.length === 0">
+            <i class="fa fa-shopping-cart"></i> Cart ({{ cart.length }})
+        </button>
+
+        <div v-if="showCart">
+            <h2>Your Cart</h2>
+            <div v-for="lesson in lessons" v-bind:key="lesson.id">
+                <div v-if="cartCount(lesson.id) > 0">
+                    <p>
+                        <i v-bind:class="lesson.icon"></i> {{ lesson.topic }}
+                        ({{ lesson.location }}) x {{ cartCount(lesson.id) }}
+                        <button v-on:click="removeFromCart(lesson)">Remove</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div v-else>
+            <div v-for="lesson in lessons" v-bind:key="lesson.id">
+                <h2><i v-bind:class="lesson.icon"></i> {{ lesson.topic }}</h2>
+                <p>Location: {{ lesson.location }}</p>
+                <p>Price: {{ lesson.price }}</p>
+                <p>Spaces: {{ lesson.space }}</p>
+                <button v-on:click="addToCart(lesson)" v-bind:disabled="!canAddToCart(lesson)">
+                    Add to Cart
+                </button>
+            </div>
         </div>
     </div>
 
@@ -24,6 +46,8 @@
             data() {
                 return {
                     sitename: "After School Club",
+                    cart: [],
+                    showCart: false,
                     lessons: [
                         { id: 1001, topic: "Maths", location: "Curepipe", price: 500, space: 5, icon: "fa fa-calculator" },
                         { id: 1002, topic: "Football", location: "Rose Hill", price: 300, space: 5, icon: "fa fa-futbol-o" },
@@ -36,6 +60,33 @@
                         { id: 1009, topic: "Photography", location: "Grand Baie", price: 550, space: 5, icon: "fa fa-camera" },
                         { id: 1010, topic: "Cycling", location: "Flic en Flac", price: 350, space: 5, icon: "fa fa-bicycle" }
                     ]
+                }
+            },
+            methods: {
+                canAddToCart(lesson) {
+                    return lesson.space > 0
+                },
+                addToCart(lesson) {
+                    if (this.canAddToCart(lesson)) {
+                        this.cart.push(lesson.id)
+                        lesson.space--
+                    }
+                },
+                removeFromCart(lesson) {
+                    const index = this.cart.indexOf(lesson.id)
+                    if (index > -1) {
+                        this.cart.splice(index, 1)
+                        lesson.space++
+                    }
+                    if (this.cart.length === 0) {
+                        this.showCart = false
+                    }
+                },
+                cartCount(id) {
+                    return this.cart.filter(function (item) { return item === id }).length
+                },
+                toggleCart() {
+                    this.showCart = !this.showCart
                 }
             }
         }).mount('#app')
