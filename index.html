@@ -25,6 +25,12 @@
                     </p>
                 </div>
             </div>
+             <h3>Checkout</h3>
+            <p>Name: <input v-model="order.name"></p>
+            <p v-if="order.name !== '' && !validName">Name must be letters only.</p>
+            <p>Phone: <input v-model="order.phone"></p>
+            <p v-if="order.phone !== '' && !validPhone">Phone must be numbers only.</p>
+            <button v-on:click="checkout" v-bind:disabled="!canCheckout">Checkout</button>
         </div>
 
         <div v-else>
@@ -36,6 +42,7 @@
                 <button v-on:click="addToCart(lesson)" v-bind:disabled="!canAddToCart(lesson)">
                     Add to Cart
                 </button>
+                
             </div>
         </div>
     </div>
@@ -48,6 +55,8 @@
                     sitename: "After School Club",
                     cart: [],
                     showCart: false,
+                             order: { name: "", phone: "" },
+                    orderMessage: "",           
                     lessons: [
                         { id: 1001, topic: "Maths", location: "Curepipe", price: 500, space: 5, icon: "fa fa-calculator" },
                         { id: 1002, topic: "Football", location: "Rose Hill", price: 300, space: 5, icon: "fa fa-futbol-o" },
@@ -62,6 +71,17 @@
                     ]
                 }
             },
+   computed: {
+                validName() {
+                    return /^[A-Za-z ]+$/.test(this.order.name)
+                },
+                validPhone() {
+                    return /^[0-9]+$/.test(this.order.phone)
+                },
+                canCheckout() {
+                    return this.validName && this.validPhone
+                }
+            },         
             methods: {
                 canAddToCart(lesson) {
                     return lesson.space > 0
