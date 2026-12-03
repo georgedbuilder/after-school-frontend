@@ -35,7 +35,20 @@
         </div>
 
         <div v-else>
-            <div v-for="lesson in lessons" v-bind:key="lesson.id">
+                        <p>
+                Sort by:
+                <select v-model="sortBy">
+                    <option value="topic">Subject</option>
+                    <option value="location">Location</option>
+                    <option value="price">Price</option>
+                    <option value="space">Spaces</option>
+                </select>
+                <select v-model="sortOrder">
+                    <option value="asc">Ascending</option>
+                    <option value="desc">Descending</option>
+                </select>
+            </p>
+            <div v-for="lesson in sortedLessons v-bind:key="lesson.id">
                 <h2><i v-bind:class="lesson.icon"></i> {{ lesson.topic }}</h2>
                 <p>Location: {{ lesson.location }}</p>
                 <p>Price: {{ lesson.price }}</p>
@@ -57,7 +70,9 @@
                     cart: [],
                     showCart: false,
                              order: { name: "", phone: "" },
-                    orderMessage: "",           
+                    orderMessage: "",
+                               sortBy: "topic",
+                    sortOrder: "asc",                    
                     lessons: [
                         { id: 1001, topic: "Maths", location: "Curepipe", price: 500, space: 5, icon: "fa fa-calculator" },
                         { id: 1002, topic: "Football", location: "Rose Hill", price: 300, space: 5, icon: "fa fa-futbol-o" },
@@ -73,6 +88,18 @@
                 }
             },
    computed: {
+                    sortedLessons() {
+                    const field = this.sortBy
+                    const sorted = [...this.lessons].sort(function (a, b) {
+                        if (a[field] > b[field]) return 1
+                        if (a[field] < b[field]) return -1
+                        return 0
+                    })
+                    if (this.sortOrder === "desc") {
+                        sorted.reverse()
+                    }
+                    return sorted
+                },
                 validName() {
                     return /^[A-Za-z ]+$/.test(this.order.name)
                 },
